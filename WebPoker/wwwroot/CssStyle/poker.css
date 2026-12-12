@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font: 100%/1.5 "Segoe UI", sans-serif; color: #f6f2e8; background: #101b18; }
+[hidden] { display: none !important; }
+body { margin: auto; width: min(1220px, 92%); padding-bottom: 2rem; }
+.brand { display: flex; align-items: center; gap: .65rem; padding: 1.4rem 0; border-bottom: 1px solid #39453c; font: 600 1.65rem Georgia, serif; }
+.brand span { color: #dbb878; font-size: 1.9rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); margin-top: clamp(1.5rem, 5vh, 4rem); border: 1px solid #465147; border-radius: 18px; overflow: hidden; background: #17231e; box-shadow: 0 20px 60px #0003; }
+.hero { min-height: clamp(470px, 65vh, 720px); display: flex; align-items: flex-end; padding: clamp(2rem,5vw,5rem); background: linear-gradient(0deg, #07110ff7, #09141138 78%), url("/CssStyle/poker-table.webp") center / cover; }
+.hero-copy { min-width: 0; }
+h1,h2 { margin: 0; font-family: Georgia, serif; font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; }
+h1 { font-size: clamp(3rem, 6vw, 6.4rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(2rem, 3.2vw, 3rem); letter-spacing: -.045em; }
+.hero p { margin-bottom: 0; color: #e4e1d5; }
+.suits { display: block; margin-bottom: 1rem; color: #e4c18b; letter-spacing: .25em; }
+.panel { align-self: center; min-width: 0; padding: clamp(1.6rem, 3.5vw, 3.5rem); }
+.modes { display: flex; gap: 1.5rem; border-bottom: 1px solid #48534b; margin: 1.5rem 0; }
+.modes a { text-decoration: none; padding: .55rem 0; color: #bcc7be; }
+.modes [aria-current] { color: #f7d091; box-shadow: inset 0 -2px #f7d091; }
+form,label { display: grid; gap: .4rem; }
+form { gap: 1rem; }
+label { color: #d7ddd5; }
+input,button { font: inherit; border-radius: .45rem; }
+input { width: 100%; padding: .72rem .8rem; background: #101b17; border: 1px solid #68736a; color: #fff; }
+button { border: 0; background: #ebc58b; color: #182019; padding: .8rem 1rem; cursor: pointer; font-weight: 650; }
+button:hover { filter: brightness(1.08); }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #f1ca8a; outline-offset: 3px; }
+.status { min-height: 1.5em; margin: 1rem 0 0; color: #f1d8b2; }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
+.quiet { background: transparent; color: #dfc399; padding: .45rem; }
+details { border-top: 1px solid #47534a; }
+summary { padding: 1rem 0; cursor: pointer; }
+details form { padding-bottom: 1.3rem; }
+.danger summary { color: #efb3a8; }
+.danger button { background: #e7a89c; }
+form p { margin: 0; }
+.loading { margin-top: 2rem; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; margin-top: 1rem; }
+  .hero { min-height: 200px; padding: 1.5rem; }
+  .brand { padding: .8rem 0; }
+  .panel { padding: 1.5rem; }
+}
+
+.badge { display: inline-block; padding: .25rem .8rem; margin-bottom: .8rem; border: 1px solid currentColor; border-radius: 2rem; font: 600 .95rem/1.5 Georgia, serif; background: #18231c; }
+.badge[data-state="Active"] { color: #a0e8ac; background: #193822; }
+.badge[data-state="IsRisked"] { color: #ffe08a; background: #423414; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.5rem 0; }
+.stats dt, #table-note { color: #d9d2c3; font-size: .85rem; }
+.stats dd { margin: .1rem 0; font: 1.4rem Georgia, serif; font-variant-numeric: tabular-nums; }
+#account button:disabled { cursor: default; }
+#table-note { display: block; margin-top: .4rem; }
+
+.join-table{display:inline-block;padding:.8rem 1.4rem;border-radius:.5rem;background:#ebc58b;color:#182019;text-decoration:none;font-weight:650}
