@@ -1,4 +1,4 @@
-﻿namespace WebPoker.Models;
+﻿namespace WebPoker.DomainModels.Enums;
 public enum CardRanks
 {
     Two,

@@ -2,9 +2,9 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebPoker.RepositoryInterfaces;
-using WebPoker.Models;
 using WebPoker.Gameplay;
 using Microsoft.EntityFrameworkCore;
+using WebPoker.DomainModels.Enums;
 
 namespace WebPoker.Controllers;
 

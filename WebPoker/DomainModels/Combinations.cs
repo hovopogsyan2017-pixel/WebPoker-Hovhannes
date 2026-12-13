@@ -1,4 +1,6 @@
-﻿namespace WebPoker.Models;
+﻿using WebPoker.DomainModels.Enums;
+
+namespace WebPoker.Models;
 
 public class Combinations
 {

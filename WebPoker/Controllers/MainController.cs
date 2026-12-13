@@ -9,6 +9,7 @@ using WebPoker.Repository;
 using WebPoker.RepositoryInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using WebPoker.HttpRequests;
+using WebPoker.DomainModels.Enums;
 namespace WebPoker.Controllers
 {
     [Route("api/player")]
