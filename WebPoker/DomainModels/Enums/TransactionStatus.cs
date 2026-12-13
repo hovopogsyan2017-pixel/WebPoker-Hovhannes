@@ -1,4 +1,4 @@
-﻿namespace WebPoker.DomainModels;
+﻿namespace WebPoker.DomainModels.Enums;
 public enum TransactionStatus
 {
     Pending,

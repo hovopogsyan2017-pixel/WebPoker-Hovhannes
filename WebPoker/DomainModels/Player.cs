@@ -1,5 +1,7 @@
-﻿namespace WebPoker.Models;
-public class Player
+﻿using WebPoker.DomainModels.Enums;
+
+namespace WebPoker.Models;
+public class Player 
 {
     public int Id { get; set; }
     public string? Nickname { get; set; } = string.Empty;

@@ -1,4 +1,6 @@
-﻿namespace WebPoker.DomainModels;
+﻿using WebPoker.DomainModels.Enums;
+
+namespace WebPoker.DomainModels;
 public class Transaction
 {
     public Guid TransactionId { get; set; }
