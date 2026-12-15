@@ -7,7 +7,9 @@ public class Player
     public string? Nickname { get; set; } = string.Empty;
     public string? Password { get; set; } = string.Empty;
     public decimal Balance { get; set; } = 1500.00m;
-    public List<Card> PlayerCards { get; set; } = [];
+    public Card? FirstCard { get; set;}
+    public Card? SecondCard { get; set; }
+    //public List<Card> PlayerCards { get; set; } = [];
     public long Points { get; set; }
     public int Raiting { get; set; }
     public int Wins { get; set; }
