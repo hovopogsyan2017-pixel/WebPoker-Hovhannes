@@ -1,11 +1,20 @@
-﻿namespace WebPoker.Models;
+﻿using WebPoker.DomainModels.Enums;
+
+namespace WebPoker.Models;
 
 public class Combinations
 {
+    private static List<Card> GetPlayerCards(Player player) 
+    {
+        if (player.FirstCard is null || player.SecondCard is null)
+            return new List<Card>();
+
+        return new List<Card> { player.FirstCard, player.SecondCard };
+    }
     public bool HasRoyalFlush(Player pl, List<Card> tableCards)
     {
         var playerCardsConcatToTableCards =
-             pl.PlayerCards.Concat(tableCards)
+             GetPlayerCards(pl).Concat(tableCards)
              .Where(card => card.CardRank >= CardRanks.Ten)
              .OrderByDescending(c => c.CardRank)
              .ToList();
@@ -19,7 +28,7 @@ public class Combinations
         int flushReuqiredCardsCount = 5;
         int requiredFlushCardGroupCount = 1;
         var playerCardsConcatToTableCards =
-            pl.PlayerCards.Concat(tableCards)
+            GetPlayerCards(pl).Concat(tableCards)
             .GroupBy(card => card.CardSuit)
             .ToList();
 
@@ -37,7 +46,7 @@ public class Combinations
         int pairGroupCount = 1;
         int requiredPairCardsCount = 2;
         var group =
-            pl.PlayerCards.Concat(tableCards)
+            GetPlayerCards(pl).Concat(tableCards)
             .GroupBy(c => c.CardRank)
             .ToList();
 
@@ -56,7 +65,7 @@ public class Combinations
         int requiredPairCount = 1;
 
         var cardsGroupedByRank =
-            pl.PlayerCards
+            GetPlayerCards(pl)
             .Concat(tableCards)
             .GroupBy(c => c.CardRank)
             .ToList();
@@ -67,7 +76,7 @@ public class Combinations
     {
         tableCards =
         tableCards
-        .Concat(pl.PlayerCards)
+        .Concat(GetPlayerCards(pl))
         .OrderByDescending(c => c.CardRank)
         .DistinctBy(c => c.CardRank)
         .ToList();
@@ -103,9 +112,9 @@ public class Combinations
         int twoPairGroupCount = requiredTwoPairCardsCount;
         int setCardsCount = 3;
         bool pocketPair =
-            pl.PlayerCards[0].CardRank == pl.PlayerCards[1].CardRank;
+            GetPlayerCards(pl)[0].CardRank == GetPlayerCards(pl)[1].CardRank;
 
-        var groups = pl.PlayerCards
+        var groups = GetPlayerCards(pl)
        .Concat(tableCards)
        .GroupBy(c => c.CardRank)
        .ToList();
@@ -118,16 +127,18 @@ public class Combinations
         return hasTwoPairs;
     }
 
-    public string HighCard(Player pl)
-        => pl.PlayerCards.Max().ToString();
-
+    public string HighCard(Player pl) {
+        if (GetPlayerCards(pl) is null)
+            return "" ;
+       return GetPlayerCards(pl)?.Max()?.ToString() ?? "";
+    }
     public bool HasSet(Player pl, List<Card> tableCards)
     {
         int requiredSetCardCount = 3;
         int setGroupCount = 1;
 
         var group =
-            pl.PlayerCards
+            GetPlayerCards(pl)
             .Concat(tableCards)
             .GroupBy(c => c.CardRank)
             .ToList();
@@ -144,7 +155,7 @@ public class Combinations
         int requiredKaReCardCount = 4;
         int KaReGroupCount = 1;
 
-        var group = pl.PlayerCards
+        var group = GetPlayerCards(pl)
             .Concat(tableCards)
             .GroupBy(c => c.CardRank)
             .ToList();

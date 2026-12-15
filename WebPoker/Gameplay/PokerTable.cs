@@ -1,4 +1,4 @@
-using WebPoker.Models;
+﻿using WebPoker.Models;
 namespace WebPoker.Gameplay;
 
 public sealed class PokerTable
@@ -17,7 +17,7 @@ public sealed class PokerTable
         public bool Pending, Ready;
         public DateTime Seen = DateTime.UtcNow;
     }
-    private List<Seat> seats = [];
+    private List<Seat> seats = []Քւ
     private Card[] board = [];
     private int street;
     private static readonly string[] Stages = ["PreFlop","Flop","Turn","River","Finished"];
@@ -112,7 +112,7 @@ public sealed class PokerTable
                     ? s.Player.PlayerCards.Select(Code).ToArray() : Array.Empty<string>() }).ToArray()
         };
     }
-    private static string Code(Card c) => "23456789TJQKA"[(int)c.CardRank].ToString()+"♥♣♠♦"[(int)c.CardSuit];
+    private static string Code(Card c) => "23456789TJQKA"[(int)c.CardRank].ToString()+"в™Ґв™Јв™ в™¦"[(int)c.CardSuit];
     private void Start()
     {
         foreach (var s in seats)
@@ -152,7 +152,7 @@ public sealed class PokerTable
                 break;
             default: throw new InvalidOperationException("Illegal bet or action.");
         }
-        message = $"{s.Player.Nickname} · {move}";
+        message = $"{s.Player.Nickname} В· {move}";
         s.Pending = false;
         if (other.Pending && other.Stack > 0 && (s.Stack > 0 || other.Bet < s.Bet))
         {
@@ -176,8 +176,8 @@ public sealed class PokerTable
     }
     private void Award(int winner,string reason)
     {
-        message = winner < 0 ? $"Split pot · {pot} chips · {reason}"
-            : $"{seats[winner].Player.Nickname} wins {pot} · {reason}";
+        message = winner < 0 ? $"Split pot В· {pot} chips В· {reason}"
+            : $"{seats[winner].Player.Nickname} wins {pot} В· {reason}";
         for (int i = 0; i < seats.Count; i++)
         {
             var seat = seats[i];

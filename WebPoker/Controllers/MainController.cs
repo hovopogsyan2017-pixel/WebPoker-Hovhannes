@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using WebPoker.Models;
-using WebPoker.PostRecord;
 using WebPoker.Repository;
 using WebPoker.RepositoryInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using WebPoker.HttpRequests;
+using WebPoker.DomainModels.Enums;
 namespace WebPoker.Controllers
 {
     [Route("api/player")]
@@ -45,7 +45,7 @@ namespace WebPoker.Controllers
 
         [AllowAnonymous]
         [HttpPost]
-        public async Task<IActionResult> SignUp([FromBody] Request request)
+        public async Task<IActionResult> SignUp([FromBody] PostRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Nickname) ||
                 string.IsNullOrWhiteSpace(request.Password))
@@ -142,7 +142,7 @@ namespace WebPoker.Controllers
 
         [HttpGet("me")]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-        public async Task<IActionResult> Me()
+        public async Task<IActionResult> Me([FromServices] IWebHostEnvironment environment)
         {
             if (CurrentPlayerId is not int id) return Unauthorized();
             var player = await _updater.FindForUpdateAsync(id);
@@ -154,6 +154,7 @@ namespace WebPoker.Controllers
             return Ok(new
             {
                 player.Id, player.Nickname, player.Balance,
+                DepositsEnabled = environment.IsDevelopment(),
                 Points = player.Points.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 Rating = player.Raiting,
                 player.Wins,
